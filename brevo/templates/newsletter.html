@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!--
+  Newsletter email. Same layout as supabase/templates/invite.html (logo, colors, social links, footer).
+  Email-safe HTML: tables and inline styles only, hex colors (no oklch in email clients).
+  Colors from app/globals.css: orange #F8682B, dark blue #003D7D, blue #007CA3, muted #52657A.
+
+  Production: Brevo → Campaigns → Templates → New template → "Paste your code".
+  Only the blocks marked "TEXTE" change from one issue to the next; duplicate or delete the "Article" blocks.
+  Brevo tags: {{ contact.PRENOM }}, {{ mirror }} (web version), {{ unsubscribe }} (required by law).
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- TEXTE: subject of the issue -->
+    <title>La lettre de l'AAAH!</title>
+  </head>
+  <body style="margin:0; padding:0; background-color:#EDF2F8;">
+    <!-- TEXTE: preheader, shown next to the subject in the inbox (about 90 characters) -->
+    <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#EDF2F8;">
+      Les nouvelles de l'association ce mois-ci&nbsp;: rencontres, sorties de jeux et vie de l'asso.
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#EDF2F8;">
+      <tr>
+        <td align="center" style="padding:16px 16px 32px 16px;">
+          <!-- Web version -->
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
+            <tr>
+              <td align="center" style="padding:0 0 12px 0; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:12px; color:#52657A;">
+                Problème d'affichage&nbsp;? <a href="{{ mirror }}" style="color:#52657A;">Voir la version en ligne</a>
+              </td>
+            </tr>
+          </table>
+
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; background-color:#FFFFFF; border-radius:10px; overflow:hidden; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#003D7D;">
+            <!-- Header -->
+            <tr>
+              <td align="center" style="background-color:#003D7D; background-image:linear-gradient(135deg, #003D7D, #007CA3); padding:32px 24px;">
+                <a href="https://www.asso-aaah.fr" style="text-decoration:none;">
+                  <img src="https://www.asso-aaah.fr/aaah_logo.png" width="220" alt="AAAH!" style="display:block; width:220px; max-width:100%; height:auto; border:0;" />
+                </a>
+              </td>
+            </tr>
+
+            <!-- Intro -->
+            <tr>
+              <td style="padding:32px 32px 8px 32px;">
+                <!-- TEXTE: issue label -->
+                <p style="margin:0 0 8px 0; font-size:13px; line-height:1.4; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:#F8682B;">
+                  La lettre de l'AAAH! · Novembre 2026
+                </p>
+                <!-- TEXTE: title -->
+                <h1 style="margin:0 0 16px 0; font-size:24px; line-height:1.3; color:#003D7D;">Titre de la newsletter</h1>
+                <p style="margin:0 0 16px 0; font-size:16px; line-height:1.6;">
+                  Bonjour {{ contact.PRENOM | default : "à toutes et à tous" }},
+                </p>
+                <!-- TEXTE: introduction -->
+                <p style="margin:0 0 24px 0; font-size:16px; line-height:1.6;">
+                  Quelques lignes d'introduction&nbsp;: ce qui s'est passé ce mois-ci, ce qui arrive, et ce qu'on vous propose de lire plus bas.
+                </p>
+              </td>
+            </tr>
+
+            <!-- Article (duplicate or delete as needed) -->
+            <tr>
+              <td style="padding:0 32px 24px 32px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #D4DFEB;">
+                  <tr>
+                    <td style="padding:24px 0 0 0;">
+                      <!-- TEXTE: article title, text and button (delete the button table if there is no link) -->
+                      <h2 style="margin:0 0 8px 0; font-size:19px; line-height:1.3; color:#003D7D;">Titre de l'article</h2>
+                      <p style="margin:0 0 16px 0; font-size:16px; line-height:1.6;">
+                        Texte de l'article&nbsp;: une rencontre, une sortie de jeu, un appel aux testeur·ices…
+                      </p>
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td align="center" style="border-radius:10px; background-color:#F8682B;">
+                            <a href="https://www.asso-aaah.fr" style="display:inline-block; padding:12px 24px; font-size:15px; font-weight:bold; color:#FFFFFF; text-decoration:none; border-radius:10px;">En savoir plus</a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Article (duplicate or delete as needed) -->
+            <tr>
+              <td style="padding:0 32px 24px 32px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #D4DFEB;">
+                  <tr>
+                    <td style="padding:24px 0 0 0;">
+                      <!-- TEXTE: article title, text and button (delete the button table if there is no link) -->
+                      <h2 style="margin:0 0 8px 0; font-size:19px; line-height:1.3; color:#003D7D;">Titre de l'article</h2>
+                      <p style="margin:0 0 16px 0; font-size:16px; line-height:1.6;">
+                        Texte de l'article.
+                      </p>
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td align="center" style="border-radius:10px; background-color:#F8682B;">
+                            <a href="https://www.asso-aaah.fr" style="display:inline-block; padding:12px 24px; font-size:15px; font-weight:bold; color:#FFFFFF; text-decoration:none; border-radius:10px;">En savoir plus</a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Sign-off -->
+            <tr>
+              <td style="padding:0 32px 32px 32px;">
+                <!-- TEXTE: sign-off -->
+                <p style="margin:0; font-size:16px; line-height:1.6;">
+                  À bientôt autour d'une table&nbsp;!<br />
+                  Le bureau de l'AAAH!
+                </p>
+              </td>
+            </tr>
+
+            <!-- Discord -->
+            <tr>
+              <td style="padding:0 32px 32px 32px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F4F9FF; border:1px solid #D4DFEB; border-radius:10px;">
+                  <tr>
+                    <td style="padding:20px 24px;">
+                      <h2 style="margin:0 0 8px 0; font-size:18px; line-height:1.3; color:#003D7D;">Rejoignez-nous sur Discord</h2>
+                      <p style="margin:0 0 16px 0; font-size:15px; line-height:1.6;">
+                        C'est là que les membres échangent au quotidien&nbsp;: annonces, rencontres, tests de prototypes…
+                      </p>
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td align="center" style="border-radius:10px; background-color:#007CA3;">
+                            <!-- Also in lib/association.ts (DISCORD_URL): update both. -->
+                            <a href="https://discord.gg/U4DUbbxcwW" style="display:inline-block; padding:12px 24px; font-size:15px; font-weight:bold; color:#FFFFFF; text-decoration:none; border-radius:10px;">Rejoindre le Discord</a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Social networks -->
+            <tr>
+              <td style="padding:0 32px 32px 32px;">
+                <h2 style="margin:0 0 8px 0; font-size:18px; line-height:1.3; color:#003D7D; text-align:center;">Suivez l'actu de l'asso</h2>
+                <p style="margin:0 0 16px 0; font-size:15px; line-height:1.6; text-align:center;">
+                  Événements, sorties de jeux, vie de l'association&nbsp;: retrouvez-nous aussi sur les réseaux.
+                </p>
+                <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <!-- Also in lib/association.ts (INSTAGRAM_URL, FACEBOOK_URL): update both. -->
+                    <td align="center" style="border:2px solid #F8682B; border-radius:10px;">
+                      <a href="https://www.instagram.com/asso_aaah/" style="display:inline-block; padding:10px 20px; font-size:15px; font-weight:bold; color:#F8682B; text-decoration:none; border-radius:10px;">Instagram</a>
+                    </td>
+                    <td width="12" style="font-size:0; line-height:0;">&nbsp;</td>
+                    <td align="center" style="border:2px solid #F8682B; border-radius:10px;">
+                      <a href="https://www.facebook.com/groups/825598305749631/" style="display:inline-block; padding:10px 20px; font-size:15px; font-weight:bold; color:#F8682B; text-decoration:none; border-radius:10px;">Facebook</a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td style="padding:20px 32px; border-top:1px solid #D4DFEB;">
+                <p style="margin:0 0 8px 0; font-size:12px; line-height:1.5; color:#52657A; text-align:center;">
+                  Association des Auteur·ices Autour et en Hérault (AAAH!)<br />
+                  <a href="https://www.asso-aaah.fr" style="color:#52657A;">www.asso-aaah.fr</a>
+                </p>
+                <p style="margin:0; font-size:12px; line-height:1.5; color:#52657A; text-align:center;">
+                  Vous recevez cet e-mail car vous êtes inscrit·e à la lettre de l'AAAH!<br />
+                  <a href="{{ unsubscribe }}" style="color:#52657A;">Se désinscrire</a>
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
