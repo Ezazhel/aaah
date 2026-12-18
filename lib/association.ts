@@ -9,7 +9,7 @@ export const SAJ_URL = "https://societedesauteursdejeux.fr/";
 export const associationSeason = () => new Date().getFullYear() - FOUNDING_YEAR + 1;
 
 // Membership campaign: the URL contains the year, update it every year.
-export const HELLOASSO_URL = "https://www.helloasso.com/associations/association-des-auteur-rice-s-autour-et-en-herault/adhesions/adhesion-et-cotisation-annuelle-2026";
+export const HELLOASSO_URL = "https://www.helloasso.com/associations/association-des-auteur-rice-s-autour-et-en-herault/adhesions/adhesion-aaah-2027";
 
 // Annual membership fee, in euros. Keep in sync with the HelloAsso campaign.
 export const MEMBERSHIP_PRICE = 10;
